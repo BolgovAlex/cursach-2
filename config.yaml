@@ -1,0 +1,52 @@
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  tasks_file: "tasks_with_fields.xlsx"
+  time_to_market_file: "Time_to_market_min.xlsx"
+
+components:
+  cargo_mobile: "мобилка"
+  courier_product: "бэк"
+  cargo_c2c: "бэк"
+  cargo_b2b: "бэк"
+  cargo_web: "веб фронт"
+  cargo_pricing: "бэк"
+  cargo_finance: "бэк"
+  udp: "бэк"
+  united_dispatch: "бэк"
+  infra: "бэк"
+  delivery_ml: "бэк"
+
+filters:
+  min_open_time: 10
+  valid_resolutions:
+    - "позже"
+    - "решен"
+  exclude_from_ttm:
+    - "заблокировано"
+    - "сбор данных"
+  dev_time_statuses:
+    - "бэклог разработки"
+    - "в работе"
+
+thresholds:
+  cargo_finance: 1
+  courier_product: 10
+  default: 1
+
+statuses:
+  - "сбор данных"
+  - "открыт"
+  - "на стороне менеджера"
+  - "бэклог разработки"
+  - "в работе"
+  - "заблокировано"
+
+mlflow:
+  experiment_name: "dev_time_prediction"
+  tracking_uri: "mlruns"
+
+model:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
